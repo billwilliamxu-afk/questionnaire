@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>新时代青年典型奋斗故事及成长环境调研问卷</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 进度条 -->
+    <div class="progress-container">
+        <div class="progress">
+            <div class="progress-bar" id="progressBar" role="progressbar" style="width: 0%" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+                0%
+            </div>
+        </div>
+        <div class="progress-text">
+            进度: <span id="progressPercent">0</span>%
+        </div>
+    </div>
+
+    <div class="container survey-container">
+        <!-- 欢迎页 -->
+        <div id="welcomePage" class="page active">
+            <div class="welcome-card">
+                <h1 class="survey-title">📋 新时代青年典型奋斗故事<br>及成长环境调研问卷</h1>
+                <div class="subtitle">15+15+1 精简版</div>
+
+                <div class="info-box">
+                    <h3>📊 问卷说明</h3>
+                    <p>本问卷旨在了解新时代优秀青年的奋斗历程与成长环境，为青年成长支持体系建设提供参考。</p>
+                    <ul>
+                        <li><strong>预计填写时间：</strong>3-5分钟</li>
+                        <li><strong>题目数量：</strong>共37题（15+15+1结构）</li>
+                        <li><strong>数据用途：</strong>所有数据仅用于学术研究与政策建议，严格保密</li>
+                    </ul>
+                </div>
+
+                <div class="tips-box">
+                    <h3>💡 填写提示</h3>
+                    <ul>
+                        <li>所有题目均为必填（采用快速点击式设计）</li>
+                        <li>量表题采用矩阵形式，一键选择，快速便捷</li>
+                        <li>第31题设置了逻辑跳转，根据您的回答呈现不同内容</li>
+                    </ul>
+                </div>
+
+                <div class="incentive-box">
+                    <h3>🎁 激励机制</h3>
+                    <ul>
+                        <li>高质量完成开放性问题的同学，将有更高概率获得精美礼品</li>
+                        <li>留下联系信息的同学，有机会参与深度访谈并获得额外奖励</li>
+                    </ul>
+                </div>
+
+                <button class="btn btn-primary btn-start" onclick="startSurvey()">开始填写问卷</button>
+            </div>
+        </div>
+
+        <!-- 第一部分：基础画像与奋斗特质 -->
+        <div id="part1" class="page">
+            <h2 class="part-title">第一部分：基础画像与奋斗特质 <span class="badge bg-primary">16题</span></h2>
+
+            <!-- 人口特征 -->
+            <div class="section-card">
+                <h3>👤 人口特征 [8题]</h3>
+
+                <div class="question-item">
+                    <label class="question-label">Q1. 典型性自评 <span class="required">*</span></label>
+                    <p class="question-desc">请选择最符合的描述：</p>
+                    <select class="form-select" id="q1" required>
+                        <option value="">请选择...</option>
+                        <option value="1">曾获得校级及以上"优秀青年"等荣誉称号</option>
+                        <option value="2">事迹曾被官方媒体报道</option>
+                        <option value="3">在某领域取得显著成就</option>
+                        <option value="4">曾克服重大困难实现自我突破</option>
+                        <option value="5">暂无显著荣誉，但在本职岗位默默奋斗</option>
+                        <option value="6">其他</option>
+                    </select>
+                    <input type="text" class="form-control mt-2 d-none" id="q1_other" placeholder="请说明">
+                </div>
+
+                <div class="question-item">
+                    <label class="question-label">Q2. 性别 <span class="required">*</span></label>
+                    <select class="form-select" id="q2" required>
+                        <option value="">请选择...</option>
+                        <option value="1">男</option>
+                        <option value="2">女</option>
+                        <option value="3">其他</option>
+                    </select>
+                </div>
+
+                <div class="question-item">
+                    <label class="question-label">Q3. 年龄 <span class="required">*</span></label>
+                    <input type="number" class="form-control" id="q3" placeholder="请输入年龄（周岁）" min="10" max="80" required>
+                </div>
+
+                <div class="question-item">
+                    <label class="question-label">Q4. 最高学历 <span class="required">*</span></label>
+                    <select class="form-select" id="q4" required>
+                        <option value="">请选择...</option>
+                        <option value="1">高中及以下</option>
+                        <option value="2">大专/高职</option>
+                        <option value="3">本科</option>
+                        <option value="4">硕士</option>
+                        <option value="5">博士</option>
+                    </select>
+                </div>
+
+                <div class="question-item">
+                    <label class="question-label">Q5. 您目前生活的城市等级 <span class="required">*</span></label>
+                    <select class="form-select" id="q5" required>
+                        <option value="">请选择...</option>
+                        <option value="1">一线城市（北上广深）</option>
+                        <option value="2">新一线城市（成都、杭州等）</option>
+                        <option value="3">二线城市</option>
+                        <option value="4">三线及以下城市/县城</option>
+                        <option value="5">乡镇/农村</option>
+                    </select>
+                </div>
+
+                <div class="question-item">
+                    <label class="question-label">Q6. 职业/身份 <span class="required">*</span></label>
+                    <select class="form-select" id="q6" required>
+                        <option value="">请选择...</option>
+                        <option value="1">在校学生</option>
+                        <option value="2">基层公务员</option>
+                        <option value="3">企业职工</option>
+                        <option value="4">科研人员</option>
+                        <option value="5">创业者</option>
+                        <option value="6">社会工作者</option>
+                        <option value="7">新就业形态（博主/自媒体/网约车/配送员/自由职业等）</option>
+                        <option value="8">其他</option>
+                    </select>
+                    <input type="text" class="form-control mt-2 d-none" id="q6_other" placeholder="请说明">
+                </div>
+
+                <div class="question-item">
+                    <label class="question-label">Q7. 婚姻状况 <span class="required">*</span></label>
+                    <select class="form-select" id="q7" required>
+                        <option value="">请选择...</option>
+                        <option value="1">未婚</option>
+                        <option value="2">已婚</option>
+                        <option value="3">离异</option>
+                        <option value="4">丧偶</option>
+                    </select>
+                </div>
+
+                <div class="question-item">
+                    <label class="question-label">Q8. 政治面貌 <span class="required">*</span></label>
+                    <select class="form-select" id="q8" required>
+                        <option value="">请选择...</option>
+                        <option value="1">中共党员</option>
+                        <option value="2">共青团员</option>
+                        <option value="3">群众</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- 奋斗特质矩阵量表 -->
+            <div class="section-card">
+                <h3>🎯 奋斗特质矩阵量表 [6题]</h3>
+                <p class="question-desc">请评价以下描述与您实际情况的符合程度：</p>
+
+                <div class="matrix-table">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th style="width: 45%;">题目</th>
+                                <th>1<br>非常不同意</th>
+                                <th>2<br>不同意</th>
+                                <th>3<br>一般</th>
+                                <th>4<br>同意</th>
+                                <th>5<br>非常同意</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="matrix-question"><strong>Q9. 韧性</strong><br><small>遇到困难时，我倾向于寻找解决办法而非放弃</small></td>
+                                <td><input type="radio" name="q9" value="1" required></td>
+                                <td><input type="radio" name="q9" value="2"></td>
+                                <td><input type="radio" name="q9" value="3"></td>
+                                <td><input type="radio" name="q9" value="4"></td>
+                                <td><input type="radio" name="q9" value="5"></td>
+                            </tr>
+                            <tr>
+                                <td class="matrix-question"><strong>Q10. 目标感</strong><br><small>我对自己的职业/学业有清晰的长期规划</small></td>
+                                <td><input type="radio" name="q10" value="1" required></td>
+                                <td><input type="radio" name="q10" value="2"></td>
+                                <td><input type="radio" name="q10" value="3"></td>
+                                <td><input type="radio" name="q10" value="4"></td>
+                                <td><input type="radio" name="q10" value="5"></td>
+                            </tr>
+                            <tr>
+                                <td class="matrix-question"><strong>Q11. 延迟满足</strong><br><small>我愿意为了长远目标放弃眼前的娱乐</small></td>
+                                <td><input type="radio" name="q11" value="1" required></td>
+                                <td><input type="radio" name="q11" value="2"></td>
+                                <td><input type="radio" name="q11" value="3"></td>
+                                <td><input type="radio" name="q11" value="4"></td>
+                                <td><input type="radio" name="q11" value="5"></td>
+                            </tr>
+                            <tr>
+                                <td class="matrix-question"><strong>Q12. 自我效能</strong><br><small>我认为通过努力可以改变现有的生活状态</small></td>
+                                <td><input type="radio" name="q12" value="1" required></td>
+                                <td><input type="radio" name="q12" value="2"></td>
+                                <td><input type="radio" name="q12" value="3"></td>
+                                <td><input type="radio" name="q12" value="4"></td>
+                                <td><input type="radio" name="q12" value="5"></td>
+                            </tr>
+                            <tr>
+                                <td class="matrix-question"><strong>Q13. 创新倾向</strong><br><small>我喜欢尝试新方法和新思路解决问题</small></td>
+                                <td><input type="radio" name="q13" value="1" required></td>
+                                <td><input type="radio" name="q13" value="2"></td>
+                                <td><input type="radio" name="q13" value="3"></td>
+                                <td><input type="radio" name="q13" value="4"></td>
+                                <td><input type="radio" name="q13" value="5"></td>
+                            </tr>
+                            <tr>
+                                <td class="matrix-question"><strong>Q14. 社交支持</strong><br><small>我有志同道合的奋斗伙伴</small></td>
+                                <td><input type="radio" name="q14" value="1" required></td>
+                                <td><input type="radio" name="q14" value="2"></td>
+                                <td><input type="radio" name="q14" value="3"></td>
+                                <td><input type="radio" name="q14" value="4"></td>
+                                <td><input type="radio" name="q14" value="5"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 奋斗目标与动力 -->
+            <div class="section-card">
+                <h3>🚀 奋斗目标与动力 [2题]</h3>
+
+                <div class="question-item">
+                    <label class="question-label">Q15. 您的奋斗目标形成于哪个阶段？<span class="required">*</span></label>
+                    <select class="form-select" id="q15" required>
+                        <option value="">请选择...</option>
+                        <option value="1">中学</option>
+                        <option value="2">大学</option>
+                        <option value="3">工作初期</option>
+                        <option value="4">重要事件后</option>
+                        <option value="5">至今仍在探索</option>
+                    </select>
+                </div>
+
+                <div class="question-item">
+                    <label class="question-label">Q16. 您的主要奋斗动力来源 <span class="required">*</span></label>
+                    <select class="form-select" id="q16" required>
+                        <option value="">请选择...</option>
+                        <option value="1">个人价值实现与精神富足</option>
+                        <option value="2">改善家庭生活条件</option>
+                        <option value="3">社会公益影响力与社会责任</option>
+                        <option value="4">获得社会认可与荣誉</option>
+                        <option value="5">生存压力与基本保障</option>
+                        <option value="6">追求斜杠身份的多样性</option>
+                        <option value="7">在数字化领域深耕发展</option>
+                        <option value="8">传统目标的延续（如光宗耀祖、升职加薪）</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="navigation-buttons">
+                <button class="btn btn-secondary" onclick="showPage('welcomePage')">返回</button>
+                <button class="btn btn-primary" onclick="showPage('part2')">下一部分</button>
+            </div>
+        </div>
+
+        <!-- 第二部分：成长环境与支持系统 -->
+        <div id="part2" class="page">
+            <h2 class="part-title">第二部分：成长环境与支持系统 <span class="badge bg-primary">19题</span></h2>
+
+            <!-- 家庭支持 -->
+            <div class="section-card">
+                <h3>🏠 家庭支持 [5题]</h3>
+                <p class="question-desc">请评价以下描述与您实际情况的符合程度：</p>
+
+                <div class="matrix-table">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th style="width: 45%;">题目</th>
+                                <th>1<br>非常不同意</th>
+                                <th>2<br>不同意</th>
+                                <th>3<br>一般</th>
+                                <th>4<br>同意</th>
+                                <th>5<br>非常同意</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="matrix-question">Q17. 我的家庭氛围和谐</td>
+                                <td><input type="radio" name="q17" value="1" required></td>
+                                <td><input type="radio" name="q17" value="2"></td>
+                                <td><input type="radio" name="q17" value="3"></td>
+                                <td><input type="radio" name="q17" value="4"></td>
+                                <td><input type="radio" name="q17" value="5"></td>
+                            </tr>
+                            <tr>
+                                <td class="matrix-question">Q18. 遇到困难时，家人总是给予支持</td>
+                                <td><input type="radio" name="q18" value="1" required></td>
+                                <td><input type="radio" name="q18" value="2"></td>
+                                <td><input type="radio" name="q18" value="3"></td>
+                                <td><input type="radio" name="q18" value="4"></td>
+                                <td><input type="radio" name="q18" value="5"></td>
+                            </tr>
+                            <tr>
+                                <td class="matrix-question">Q19. 父母尊重我的选择</td>
+                                <td><input type="radio" name="q19" value="1" required></td>
+                                <td><input type="radio" name="q19" value="2"></td>
+                                <td><input type="radio" name="q19" value="3"></td>
+                                <td><input type="radio" name="q19" value="4"></td>
+                                <td><input type="radio" name="q19" value="5"></td>
+                            </tr>
+                            <tr>
+                                <td class="matrix-question">Q20. 家庭鼓励我独立决策</td>
+                                <td><input type="radio" name="q20" value="1" required></td>
+                                <td><input type="radio" name="q20" value="2"></td>
+                                <td><input type="radio" name="q20" value="3"></td>
+                                <td><input type="radio" name="q20" value="4"></td>
+                                <td><input type="radio" name="q20" value="5"></td>
+                            </tr>
+                            <tr>
+                                <td class="matrix-question">Q21. 我的成长过程中，父母更看重过程而非结果</td>
+                                <td><input type="radio" name="q21" value="1" required></td>
+                                <td><input type="radio" name="q21" value="2"></td>
+                                <td><input type="radio" name="q21" value="3"></td>
+                                <td><input type="radio" name="q21" value="4"></td>
+                                <td><input type="radio" name="q21" value="5"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 社会支持 -->
+            <div class="section-card">
+                <h3>🌐 社会支持 [6题]</h3>
+                <p class="question-desc">请评价以下描述与您实际情况的符合程度：</p>
+
+                <div class="matrix-table">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th style="width: 45%;">题目</th>
+                                <th>1<br>非常不同意</th>
+                                <th>2<br>不同意</th>
+                                <th>3<br>一般</th>
+                                <th>4<br>同意</th>
+                                <th>5<br>非常同意</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="matrix-question">Q22. 遇到困难时，总有朋友可以依靠</td>
+                                <td><input type="radio" name="q22" value="1" required></td>
+                                <td><input type="radio" name="q22" value="2"></td>
+                                <td><input type="radio" name="q22" value="3"></td>
+                                <td><input type="radio" name="q22" value="4"></td>
+                                <td><input type="radio" name="q22" value="5"></td>
+                            </tr>
+                            <tr>
+                                <td class="matrix-question">Q23. 能获得导师或前辈的指导</td>
+                                <td><input type="radio" name="q23" value="1" required></td>
+                                <td><input type="radio" name="q23" value="2"></td>
+                                <td><input type="radio" name="q23" value="3"></td>
+                                <td><input type="radio" name="q23" value="4"></td>
+                                <td><input type="radio" name="q23" value="5"></td>
+                            </tr>
+                            <tr>
+                                <td class="matrix-question">Q24. 学校提供的实践/实习机会对我帮助很大</td>
+                                <td><input type="radio" name="q24" value="1" required></td>
+                                <td><input type="radio" name="q24" value="2"></td>
+                                <td><input type="radio" name="q24" value="3"></td>
+                                <td><input type="radio" name="q24" value="4"></td>
+                                <td><input type="radio" name="q24" value="5"></td>
+                            </tr>
+                            <tr>
+                                <td class="matrix-question">Q25. 政策为发展提供了支持</td>
+                                <td><input type="radio" name="q25" value="1" required></td>
+                                <td><input type="radio" name="q25" value="2"></td>
+                                <td><input type="radio" name="q25" value="3"></td>
+                                <td><input type="radio" name="q25" value="4"></td>
+                                <td><input type="radio" name="q25" value="5"></td>
+                            </tr>
+                            <tr>
+                                <td class="matrix-question">Q26. 单位提供了良好机会</td>
+                                <td><input type="radio" name="q26" value="1" required></td>
+                                <td><input type="radio" name="q26" value="2"></td>
+                                <td><input type="radio" name="q26" value="3"></td>
+                                <td><input type="radio" name="q26" value="4"></td>
+                                <td><input type="radio" name="q26" value="5"></td>
+                            </tr>
+                            <tr>
+                                <td class="matrix-question">Q27. 社会舆论对青年奋斗持正面态度</td>
+                                <td><input type="radio" name="q27" value="1" required></td>
+                                <td><input type="radio" name="q27" value="2"></td>
+                                <td><input type="radio" name="q27" value="3"></td>
+                                <td><input type="radio" name="q27" value="4"></td>
+                                <td><input type="radio" name="q27" value="5"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 新时代焦虑与适应 -->
+            <div class="section-card">
+                <h3>😟 新时代焦虑与适应 [2题]</h3>
+
+                <div class="question-item">
+                    <label class="question-label">Q28. 您最大的焦虑来源 <span class="required">*</span></label>
+                    <p class="question-desc">请选择最多3项：</p>
+                    <div class="checkbox-group">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="q28_1" value="1">
+                            <label class="form-check-label" for="q28_1">经济压力/生活成本（租房、消费等）</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="q28_2" value="2">
+                            <label class="form-check-label" for="q28_2">行业竞争/内卷压力</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="q28_3" value="3">
+                            <label class="form-check-label" for="q28_3">身体健康保障</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="q28_4" value="4">
+                            <label class="form-check-label" for="q28_4">自我实现与现实的落差</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="q28_5" value="5">
+                            <label class="form-check-label" for="q28_5">人际关系压力</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="q28_6" value="6">
+                            <label class="form-check-label" for="q28_6">不确定性的焦虑</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="q28_7" value="7">
+                            <label class="form-check-label" for="q28_7">数字化技术更新的压力</label>
+                        </div>
+                    </div>
+                    <div id="q28_error" class="error-message">请至少选择1项，最多选择3项</div>
+                </div>
+
+                <div class="question-item">
+                    <label class="question-label">Q29. 数字化工具对您的奋斗帮助程度 <span class="required">*</span></label>
+                    <div class="scale-options">
+                        <div class="scale-option">
+                            <input type="radio" name="q29" id="q29_1" value="1" required>
+                            <label for="q29_1">1<br><small>完全没有帮助</small></label>
+                        </div>
+                        <div class="scale-option">
+                            <input type="radio" name="q29" id="q29_2" value="2">
+                            <label for="q29_2">2<br><small>帮助较小</small></label>
+                        </div>
+                        <div class="scale-option">
+                            <input type="radio" name="q29" id="q29_3" value="3">
+                            <label for="q29_3">3<br><small>一般</small></label>
+                        </div>
+                        <div class="scale-option">
+                            <input type="radio" name="q29" id="q29_4" value="4">
+                            <label for="q29_4">4<br><small>帮助较大</small></label>
+                        </div>
+                        <div class="scale-option">
+                            <input type="radio" name="q29" id="q29_5" value="5">
+                            <label for="q29_5">5<br><small>帮助非常大</small></label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 支持需求评估 -->
+            <div class="section-card">
+                <h3>🎯 支持需求评估 [5题]</h3>
+
+                <div class="question-item">
+                    <label class="question-label">Q30. 您对当前青年成长环境的满意度 <span class="required">*</span></label>
+                    <div class="scale-options">
+                        <div class="scale-option">
+                            <input type="radio" name="q30" id="q30_1" value="1" required>
+                            <label for="q30_1">1<br><small>非常不满意</small></label>
+                        </div>
+                        <div class="scale-option">
+                            <input type="radio" name="q30" id="q30_2" value="2">
+                            <label for="q30_2">2<br><small>不太满意</small></label>
+                        </div>
+                        <div class="scale-option">
+                            <input type="radio" name="q30" id="q30_3" value="3">
+                            <label for="q30_3">3<br><small>一般</small></label>
+                        </div>
+                        <div class="scale-option">
+                            <input type="radio" name="q30" id="q30_4" value="4">
+                            <label for="q30_4">4<br><small>比较满意</small></label>
+                        </div>
+                        <div class="scale-option">
+                            <input type="radio" name="q30" id="q30_5" value="5">
+                            <label for="q30_5">5<br><small>非常满意</small></label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="question-item gold-seed">
+                    <label class="question-label">Q31. 【金种子跳转】您是否在奋斗过程中取得过突破性进展或获得过荣誉？<span class="required">*</span></label>
+                    <div class="radio-group">
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="q31" id="q31_1" value="yes" required>
+                            <label class="form-check-label" for="q31_1">是 → 跳转至第三部分·核心深度题</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="q31" id="q31_2" value="no">
+                            <label class="form-check-label" for="q31_2">否 → 跳转至第三部分·环境优化题</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="question-item">
+                    <label class="question-label">Q32. 当前青年成长环境最欠缺的 <span class="required">*</span></label>
+                    <p class="question-desc">请选择最多3项：</p>
+                    <div class="checkbox-group">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="q32_1" value="1">
+                            <label class="form-check-label" for="q32_1">降低生活成本（租房、消费等）</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="q32_2" value="2">
+                            <label class="form-check-label" for="q32_2">建立公平的竞争与晋升机制</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="q32_3" value="3">
+                            <label class="form-check-label" for="q32_3">增加职业技能与心理素质培训</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="q32_4" value="4">
+                            <label class="form-check-label" for="q32_4">营造"允许失败"的社会宽容度</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="q32_5" value="5">
+                            <label class="form-check-label" for="q32_5">典型的宣传与同伴的激励</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="q32_6" value="6">
+                            <label class="form-check-label" for="q32_6">系统的职业指导与规划</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="q32_7" value="7">
+                            <label class="form-check-label" for="q32_7">优质的实践机会与平台</label>
+                        </div>
+                    </div>
+                    <div id="q32_error" class="error-message">请至少选择1项，最多选择3项</div>
+                </div>
+
+                <div class="question-item">
+                    <label class="question-label">Q33. 您最迫切需要的奋斗支持 <span class="required">*</span></label>
+                    <p class="question-desc">请按重要程度排序（最重要排第1）：</p>
+                    <div class="ranking-container">
+                        <div class="ranking-item">
+                            <label class="ranking-label">第1位：</label>
+                            <select class="form-select" id="q33_1" required>
+                                <option value="">请选择...</option>
+                                <option value="1">降低生活成本（租房、消费等）</option>
+                                <option value="2">建立公平的竞争与晋升机制</option>
+                                <option value="3">增加职业技能与心理素质培训</option>
+                                <option value="4">营造"允许失败"的社会宽容度</option>
+                                <option value="5">典型的宣传与同伴的激励</option>
+                            </select>
+                        </div>
+                        <div class="ranking-item">
+                            <label class="ranking-label">第2位：</label>
+                            <select class="form-select" id="q33_2" required>
+                                <option value="">请选择...</option>
+                                <option value="1">降低生活成本（租房、消费等）</option>
+                                <option value="2">建立公平的竞争与晋升机制</option>
+                                <option value="3">增加职业技能与心理素质培训</option>
+                                <option value="4">营造"允许失败"的社会宽容度</option>
+                                <option value="5">典型的宣传与同伴的激励</option>
+                            </select>
+                        </div>
+                        <div class="ranking-item">
+                            <label class="ranking-label">第3位：</label>
+                            <select class="form-select" id="q33_3" required>
+                                <option value="">请选择...</option>
+                                <option value="1">降低生活成本（租房、消费等）</option>
+                                <option value="2">建立公平的竞争与晋升机制</option>
+                                <option value="3">增加职业技能与心理素质培训</option>
+                                <option value="4">营造"允许失败"的社会宽容度</option>
+                                <option value="5">典型的宣传与同伴的激励</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="navigation-buttons">
+                <button class="btn btn-secondary" onclick="showPage('part1')">返回</button>
+                <button class="btn btn-primary" onclick="goToPart3()">下一部分</button>
+            </div>
+        </div>
+
+        <!-- 第三部分：核心深度题（Q31=是） -->
+        <div id="part3Yes" class="page">
+            <h2 class="part-title">第三部分：核心深度题 <span class="badge bg-success">1题</span></h2>
+
+            <div class="section-card highlight">
+                <h3>🌟 【核心深度题】请分享您在奋斗过程中最关键的一次突破或获得的荣誉</h3>
+
+                <div class="tips-box">
+                    <h4>💡 填写提示</h4>
+                    <p>请包含以下要素（50字以上）：</p>
+                    <ul>
+                        <li>遇到的核心困难</li>
+                        <li>关键转折点</li>
+                        <li>目前的感悟与收获</li>
+                    </ul>
+                </div>
+
+                <div class="question-item">
+                    <label class="question-label">突破时间 <span class="required">*</span></label>
+                    <input type="text" class="form-control" id="breakthroughTime" placeholder="例如：2023年6月" required>
+                </div>
+
+                <div class="question-item">
+                    <label class="question-label">突破内容 <span class="required">*</span></label>
+                    <textarea class="form-control" id="breakthroughContent" rows="5" placeholder="请详细描述您的突破经历..." required></textarea>
+                </div>
+
+                <div class="question-item">
+                    <label class="question-label">这次突破对您的意义 <span class="required">*</span></label>
+                    <select class="form-select" id="breakthroughMeaning" required>
+                        <option value="">请选择...</option>
+                        <option value="1">实现了重要的职业/学业目标</option>
+                        <option value="2">获得了社会认可与荣誉</option>
+                        <option value="3">转变了人生轨迹</option>
+                        <option value="4">提升了自我效能感</option>
+                        <option value="5">其他</option>
+                    </select>
+                </div>
+
+                <div class="question-item">
+                    <label class="question-label">支持这次突破的最关键因素 <span class="required">*</span></label>
+                    <p class="question-desc">请选择最多2项：</p>
+                    <div class="checkbox-group">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="breakthroughFactor1" value="1">
+                            <label class="form-check-label" for="breakthroughFactor1">家庭支持</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="breakthroughFactor2" value="2">
+                            <label class="form-check-label" for="breakthroughFactor2">导师指导</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="breakthroughFactor3" value="3">
+                            <label class="form-check-label" for="breakthroughFactor3">团队合作</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="breakthroughFactor4" value="4">
+                            <label class="form-check-label" for="breakthroughFactor4">个人坚持</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="breakthroughFactor5" value="5">
+                            <label class="form-check-label" for="breakthroughFactor5">政策支持</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="breakthroughFactor6" value="6">
+                            <label class="form-check-label" for="breakthroughFactor6">机遇与运气</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="breakthroughFactor7" value="7">
+                            <label class="form-check-label" for="breakthroughFactor7">数字化工具</label>
+                        </div>
+                    </div>
+                    <div id="breakthroughFactor_error" class="error-message">请至少选择1项，最多选择2项</div>
+                </div>
+
+                <div class="question-item">
+                    <label class="question-label">您对正在奋斗的青年说一句话 <span class="required">*</span></label>
+                    <textarea class="form-control" id="messageToYouth" rows="3" placeholder="您的鼓励将给正在奋斗的青年带来力量..." required></textarea>
+                </div>
+            </div>
+
+            <div class="navigation-buttons">
+                <button class="btn btn-secondary" onclick="showPage('part2')">返回</button>
+                <button class="btn btn-primary" onclick="goToPart4()">下一部分</button>
+            </div>
+        </div>
+
+        <!-- 第三部分：环境优化题（Q31=否） -->
+        <div id="part3No" class="page">
+            <h2 class="part-title">第三部分：环境优化题 <span class="badge bg-info">1题</span></h2>
+
+            <div class="section-card highlight">
+                <h3>🔍 【环境优化题】请选择您认为阻碍您取得突破的主要因素</h3>
+
+                <div class="question-item">
+                    <label class="question-label">主要阻碍因素 <span class="required">*</span></label>
+                    <p class="question-desc">请选择最多2项：</p>
+                    <div class="checkbox-group">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="obstacle1" value="1">
+                            <label class="form-check-label" for="obstacle1">生活成本过高，无法专注奋斗</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="obstacle2" value="2">
+                            <label class="form-check-label" for="obstacle2">缺乏清晰的职业规划与目标</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="obstacle3" value="3">
+                            <label class="form-check-label" for="obstacle3">缺少导师指导和资源支持</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="obstacle4" value="4">
+                            <label class="form-check-label" for="obstacle4">竞争过于激烈，机会不均等</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="obstacle5" value="5">
+                            <label class="form-check-label" for="obstacle5">心理压力过大，容易自我怀疑</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="obstacle6" value="6">
+                            <label class="form-check-label" for="obstacle6">缺乏实践机会和平台</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="obstacle7" value="7">
+                            <label class="form-check-label" for="obstacle7">社会对失败的宽容度不够</label>
+                        </div>
+                    </div>
+                    <div id="obstacle_error" class="error-message">请至少选择1项，最多选择2项</div>
+                </div>
+
+                <div class="question-item">
+                    <label class="question-label">您最希望得到的帮助 <span class="required">*</span></label>
+                    <p class="question-desc">请选择最多2项：</p>
+                    <div class="checkbox-group">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="help1" value="1">
+                            <label class="form-check-label" for="help1">职业规划指导</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="help2" value="2">
+                            <label class="form-check-label" for="help2">心理健康支持</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="help3" value="3">
+                            <label class="form-check-label" for="help3">资源对接与人脉推荐</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="help4" value="4">
+                            <label class="form-check-label" for="help4">实践机会提供</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="help5" value="5">
+                            <label class="form-check-label" for="help5">典型经验分享</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="help6" value="6">
+                            <label class="form-check-label" for="help6">生活成本补贴</label>
+                        </div>
+                    </div>
+                    <div id="help_error" class="error-message">请至少选择1项，最多选择2项</div>
+                </div>
+
+                <div class="question-item">
+                    <label class="question-label">您认为什么样的环境最能激发青年奋斗精神？<span class="required">*</span></label>
+                    <textarea class="form-control" id="environmentIdea" rows="5" placeholder="请分享您的想法..." required></textarea>
+                </div>
+            </div>
+
+            <div class="navigation-buttons">
+                <button class="btn btn-secondary" onclick="showPage('part2')">返回</button>
+                <button class="btn btn-primary" onclick="goToPart4()">下一部分</button>
+            </div>
+        </div>
+
+        <!-- 第四部分：传播与参与 -->
+        <div id="part4" class="page">
+            <h2 class="part-title">第四部分：传播与参与 <span class="badge bg-secondary">3题</span></h2>
+
+            <div class="section-card">
+                <h3>📢 传播与参与意愿</h3>
+
+                <div class="question-item">
+                    <label class="question-label">Q34. 您认为哪种形式的奋斗故事传播最有效？<span class="required">*</span></label>
+                    <p class="question-desc">请选择最多3项：</p>
+                    <div class="checkbox-group">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="q34_1" value="1">
+                            <label class="form-check-label" for="q34_1">面对面宣讲</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="q34_2" value="2">
+                            <label class="form-check-label" for="q34_2">短视频/纪录片</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="q34_3" value="3">
+                            <label class="form-check-label" for="q34_3">图文报道</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="q34_4" value="4">
+                            <label class="form-check-label" for="q34_4">实践体验活动</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="q34_5" value="5">
+                            <label class="form-check-label" for="q34_5">社交媒体互动</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="q34_6" value="6">
+                            <label class="form-check-label" for="q34_6">播客/音频节目</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="q34_7" value="7">
+                            <label class="form-check-label" for="q34_7">线上课程</label>
+                        </div>
+                    </div>
+                    <div id="q34_error" class="error-message">请至少选择1项，最多选择3项</div>
+                </div>
+
+                <div class="question-item">
+                    <label class="question-label">Q35. 您是否愿意参与"跟典型学奋斗"实践活动？<span class="required">*</span></label>
+                    <select class="form-select" id="q35" required>
+                        <option value="">请选择...</option>
+                        <option value="1">非常愿意</option>
+                        <option value="2">愿意</option>
+                        <option value="3">一般</option>
+                        <option value="4">不太愿意</option>
+                        <option value="5">完全不愿意</option>
+                    </select>
+                </div>
+
+                <div class="question-item">
+                    <label class="question-label">Q36. 如果参与，您希望参与哪种形式？<span class="required">*</span></label>
+                    <p class="question-desc">请选择最多3项：</p>
+                    <div class="checkbox-group">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="q36_1" value="1">
+                            <label class="form-check-label" for="q36_1">岗位跟学（到典型人物的岗位实地学习）</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="q36_2" value="2">
+                            <label class="form-check-label" for="q36_2">基层调研（与典型人物一起深入基层）</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="q36_3" value="3">
+                            <label class="form-check-label" for="q36_3">项目合作（与典型人物共同完成项目）</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="q36_4" value="4">
+                            <label class="form-check-label" for="q36_4">线上交流（定期与典型人物线上交流）</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="q36_5" value="5">
+                            <label class="form-check-label" for="q36_5">访谈对话（与典型人物深度访谈）</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="q36_6" value="6">
+                            <label class="form-check-label" for="q36_6">经验分享会（典型人物分享经验）</label>
+                        </div>
+                    </div>
+                    <div id="q36_error" class="error-message">请至少选择1项，最多选择3项</div>
+                </div>
+            </div>
+
+            <div class="navigation-buttons">
+                <button class="btn btn-secondary" onclick="returnToPart3()">返回</button>
+                <button class="btn btn-primary" onclick="showPage('part5')">下一部分</button>
+            </div>
+        </div>
+
+        <!-- 第五部分：联系方式 -->
+        <div id="part5" class="page">
+            <h2 class="part-title">第五部分：联系方式 <span class="badge bg-warning">1题</span></h2>
+
+            <div class="section-card">
+                <h3>📞 深度访谈意愿</h3>
+
+                <div class="question-item">
+                    <label class="question-label">Q37. 如有深度访谈意愿，请留下联系方式</label>
+                    <p class="question-desc">选填，留下联系信息的同学，有机会参与深度访谈并获得额外奖励</p>
+
+                    <div class="mb-3">
+                        <label for="contactName" class="form-label">姓名</label>
+                        <input type="text" class="form-control" id="contactName" placeholder="请输入您的姓名">
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="contactPhone" class="form-label">电话/微信</label>
+                        <input type="text" class="form-control" id="contactPhone" placeholder="请输入您的电话或微信">
+                    </div>
+                </div>
+            </div>
+
+            <div class="navigation-buttons">
+                <button class="btn btn-secondary" onclick="showPage('part4')">返回</button>
+                <button class="btn btn-success btn-lg" onclick="submitSurvey()">提交问卷</button>
+            </div>
+        </div>
+
+        <!-- 完成页 -->
+        <div id="completionPage" class="page">
+            <div class="completion-card">
+                <div class="success-icon">✅</div>
+                <h1 class="completion-title">感谢您的参与！</h1>
+                <p class="completion-message">您的问卷已成功提交</p>
+
+                <div class="info-box">
+                    <h3>📊 问卷结束</h3>
+                    <p>感谢您的真诚分享！您的回答将为青年成长支持体系建设提供重要参考。</p>
+                </div>
+
+                <div class="privacy-box">
+                    <h3>🔒 数据保密承诺</h3>
+                    <ul>
+                        <li>所有数据仅用于学术研究和政策建议</li>
+                        <li>严格保护您的个人隐私</li>
+                        <li>数据将进行匿名化处理</li>
+                    </ul>
+                </div>
+
+                <div class="data-export">
+                    <h3>💾 数据导出</h3>
+                    <p>您的回答已保存在本地浏览器中，您可以导出数据以备份：</p>
+                    <button class="btn btn-primary" onclick="exportData('excel')">导出为Excel格式</button>
+                    <button class="btn btn-secondary" onclick="exportData('json')">导出为JSON格式</button>
+                </div>
+
+                <button class="btn btn-outline-primary btn-restart" onclick="restartSurvey()">重新填写问卷</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 底部 -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 新时代青年典型调研课题组 | 所有数据仅用于学术研究</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
